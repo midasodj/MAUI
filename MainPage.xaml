@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label
+                Text="Бой против мостра"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1"/>
+
+            <Grid Margin="20,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="3"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- КАРТОЧКА ИГРОКА -->
+                <Frame Grid.Column="0"
+                       BackgroundColor="#F7FFF7"
+                       CornerRadius="20"
+                       Padding="16"
+                       HasShadow="True"
+                       BorderColor="#FF444444">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Игрок"
+                               FontSize="20"
+                               FontAttributes="Bold"/>
+                        <Label x:Name="PlayerHPLabel"
+                               Text="HP: 100/100"
+                               FontAttributes="Bold"
+                               FontSize="14"
+                               VerticalOptions="Center"/>
+                        <Grid x:Name="PlayerHPContainer"
+                              HeightRequest="4">
+                            <BoxView x:Name="PlayerHPBar"
+                                     BackgroundColor="#FF542886"
+                                     HorizontalOptions="Fill"
+                                     VerticalOptions="Fill"
+                                     CornerRadius="10"
+                                     AnchorX="0"/>
+                        </Grid>
+                        <Label Text="Сила 6-12"
+                               FontSize="14"
+                               TextColor="Gray"
+                               VerticalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- РАЗДЕЛИТЕЛЬ -->
+                <BoxView Grid.Column="2"
+                         BackgroundColor="#333"
+                         VerticalOptions="Fill"
+                         CornerRadius="2"/>
+
+                <!-- КАРТОЧКА МОНСТРА -->
+                <Frame Grid.Column="4"
+                       BackgroundColor="#FFFFF7F7"
+                       CornerRadius="20"
+                       Padding="16"
+                       HasShadow="True"
+                       BorderColor="#FF444444">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label
+                            Text="Монстр"
+                            FontSize="20"
+                            FontAttributes="Bold"/>
+                        <Label
+                            x:Name="MonsterHPLabel"
+                            Text="HP: 80/80"
+                            FontAttributes="Bold"
+                            FontSize="14"
+                            VerticalOptions="Center"/>
+                        <Grid x:Name="MonsterHPContainer"
+                              HeightRequest="4">
+                            <BoxView x:Name="MonsterHPBar"
+                                     BackgroundColor="#FF542886"
+                                     HorizontalOptions="Fill"
+                                     VerticalOptions="Fill"
+                                     CornerRadius="10"
+                                     AnchorX="0"/>
+                        </Grid>
+                        <Label Text="Сила 5-10"
+                               FontSize="14"
+                               TextColor="Gray"
+                               VerticalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+            </Grid>
+
+            <FlexLayout Margin="0,30"
+                        HorizontalOptions="Center"
+                        JustifyContent="Center"
+                        AlignItems="Center"
+                        AlignContent="Center"
+                        Wrap="Wrap"
+                        MaximumWidthRequest="900">
+
+                <Button Text="Атака"
+                        Margin="0,0,10,10"
+                        BackgroundColor="Gray"
+                        TextColor="Black"
+                        CornerRadius="15"
+                        FontSize="18"
+                        HeightRequest="60"
+                        MinimumWidthRequest="140"
+                        Clicked="OnAttackClicked"/>
+
+                <Button Text="Супер-атака"
+                        Margin="0,0,10,10"
+                        BackgroundColor="Gray"
+                        TextColor="Black"
+                        CornerRadius="15"
+                        FontSize="18"
+                        HeightRequest="60"
+                        MinimumWidthRequest="140"
+                        Clicked="OnSuperAttackClicked"/>
+
+                <Button Text="Лечение"
+                        Margin="0,0,10,10"
+                        BackgroundColor="Gray"
+                        TextColor="Black"
+                        CornerRadius="15"
+                        FontSize="18"
+                        HeightRequest="60"
+                        MinimumWidthRequest="140"
+                        Clicked="OnHealClicked"/>
+
+                <Button Text="Новая игра"
+                        Margin="0,0,10,10"
+                        BackgroundColor="#FF542886"
+                        TextColor="White"
+                        CornerRadius="15"
+                        FontSize="18"
+                        HeightRequest="60"
+                        MinimumWidthRequest="140"
+                        Clicked="OnResetClicked"/>
+
+            </FlexLayout>
+            <Frame BackgroundColor="WhiteSmoke"
+                   CornerRadius="15"
+                   Padding="15"
+                   HasShadow="True">
+                <Label x:Name="LogLabel"
+                       Text="Бой начат!"
+                       TextColor="Black"
+                       FontSize="14"/>
+            </Frame>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
